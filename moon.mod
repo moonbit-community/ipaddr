@@ -12,6 +12,4 @@ keywords = [ "ip", "ipv4", "ipv6", "mac", "address", "network", "cidr" ]
 
 description = "A library for manipulation of IP (IPv4/IPv6) and MAC address representations"
 
-options(
-  "alert-list": "+test_import_all",
-)
+warnings = "+test_unqualified_package"

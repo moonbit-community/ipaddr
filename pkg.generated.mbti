@@ -8,19 +8,20 @@ import {
 // Values
 pub fn ipv4(Byte, Byte, Byte, Byte) -> Ipv4
 
-pub fn ipv4_prefix(Ipv4, Int) -> Ipv4Prefix
+pub fn ipv4_prefix(Ipv4, Int32) -> Ipv4Prefix
 
 pub fn mac(Byte, Byte, Byte, Byte, Byte, Byte) -> Mac
 
 // Errors
 
 // Types and methods
+#derive(Eq, Hash, @debug.Debug)
 pub enum IpAddrError {
   InvalidFormat
-  InvalidOctet(Int)
-} derive(Eq, Hash, @debug.Debug)
+  InvalidOctet(Int32)
+}
 pub fn IpAddrError::equal(Self, Self) -> Bool
-pub fn IpAddrError::hash(Self) -> Int
+pub fn IpAddrError::hash(Self) -> Int32
 pub fn IpAddrError::hash_combine(Self, Hasher) -> Unit
 pub fn IpAddrError::not_equal(Self, Self) -> Bool
 pub fn IpAddrError::output(Self, &Logger) -> Unit
@@ -28,12 +29,13 @@ pub fn IpAddrError::to_repr(Self) -> @debug.Repr
 pub fn IpAddrError::to_string(Self) -> String
 pub impl Show for IpAddrError
 
-pub struct Ipv4(Byte, Byte, Byte, Byte) derive(Compare, Eq, Hash, @debug.Debug)
-pub fn Ipv4::compare(Self, Self) -> Int
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub struct Ipv4(Byte, Byte, Byte, Byte)
+pub fn Ipv4::compare(Self, Self) -> Int32
 pub fn Ipv4::equal(Self, Self) -> Bool
 pub fn Ipv4::format(Self) -> String
-pub fn Ipv4::from_int(Int) -> Self
-pub fn Ipv4::hash(Self) -> Int
+pub fn Ipv4::from_int(Int32) -> Self
+pub fn Ipv4::hash(Self) -> Int32
 pub fn Ipv4::hash_combine(Self, Hasher) -> Unit
 pub fn Ipv4::is_broadcast(Self) -> Bool
 pub fn Ipv4::is_loopback(Self) -> Bool
@@ -49,25 +51,26 @@ pub fn Ipv4::op_lt(Self, Self) -> Bool
 pub fn Ipv4::output(Self, &Logger) -> Unit
 pub fn Ipv4::parse(String) -> Self?
 pub fn Ipv4::parse_detailed(String) -> Result[Self, IpAddrError]
-pub fn Ipv4::to_int(Self) -> Int
+pub fn Ipv4::to_int(Self) -> Int32
 pub fn Ipv4::to_repr(Self) -> @debug.Repr
 pub fn Ipv4::to_string(Self) -> String
-pub fn Ipv4::try_from_int(Int) -> Self?
+pub fn Ipv4::try_from_int(Int32) -> Self?
 pub impl Show for Ipv4
 
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub struct Ipv4Prefix {
   addr : Ipv4
-  prefix_len : Int
-} derive(Compare, Eq, Hash, @debug.Debug)
+  prefix_len : Int32
+}
 #alias(new, deprecated)
-pub fn Ipv4Prefix::Ipv4Prefix(Ipv4, Int) -> Self
+pub fn Ipv4Prefix::Ipv4Prefix(Ipv4, Int32) -> Self
 pub fn Ipv4Prefix::broadcast(Self) -> Ipv4
-pub fn Ipv4Prefix::compare(Self, Self) -> Int
+pub fn Ipv4Prefix::compare(Self, Self) -> Int32
 pub fn Ipv4Prefix::contains(Self, Ipv4) -> Bool
 pub fn Ipv4Prefix::equal(Self, Self) -> Bool
-pub fn Ipv4Prefix::hash(Self) -> Int
+pub fn Ipv4Prefix::hash(Self) -> Int32
 pub fn Ipv4Prefix::hash_combine(Self, Hasher) -> Unit
-pub fn Ipv4Prefix::host_count(Self) -> Int
+pub fn Ipv4Prefix::host_count(Self) -> Int32
 pub fn Ipv4Prefix::mask(Self) -> Ipv4
 pub fn Ipv4Prefix::network(Self) -> Ipv4
 pub fn Ipv4Prefix::not_equal(Self, Self) -> Bool
@@ -81,12 +84,13 @@ pub fn Ipv4Prefix::to_repr(Self) -> @debug.Repr
 pub fn Ipv4Prefix::to_string(Self) -> String
 pub impl Show for Ipv4Prefix
 
-pub struct Mac(Byte, Byte, Byte, Byte, Byte, Byte) derive(Compare, Eq, Hash, @debug.Debug)
-pub fn Mac::compare(Self, Self) -> Int
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub struct Mac(Byte, Byte, Byte, Byte, Byte, Byte)
+pub fn Mac::compare(Self, Self) -> Int32
 pub fn Mac::equal(Self, Self) -> Bool
 pub fn Mac::format(Self) -> String
-pub fn Mac::from_int(Int) -> Self
-pub fn Mac::hash(Self) -> Int
+pub fn Mac::from_int(Int32) -> Self
+pub fn Mac::hash(Self) -> Int32
 pub fn Mac::hash_combine(Self, Hasher) -> Unit
 pub fn Mac::is_broadcast(Self) -> Bool
 pub fn Mac::is_global(Self) -> Bool
@@ -99,13 +103,13 @@ pub fn Mac::op_ge(Self, Self) -> Bool
 pub fn Mac::op_gt(Self, Self) -> Bool
 pub fn Mac::op_le(Self, Self) -> Bool
 pub fn Mac::op_lt(Self, Self) -> Bool
-pub fn Mac::oui(Self) -> (Int, Int, Int)
+pub fn Mac::oui(Self) -> (Int32, Int32, Int32)
 pub fn Mac::output(Self, &Logger) -> Unit
 pub fn Mac::parse(String) -> Self?
-pub fn Mac::to_int(Self) -> Int
+pub fn Mac::to_int(Self) -> Int32
 pub fn Mac::to_repr(Self) -> @debug.Repr
 pub fn Mac::to_string(Self) -> String
-pub fn Mac::try_from_int(Int) -> Self?
+pub fn Mac::try_from_int(Int32) -> Self?
 pub impl Show for Mac
 
 // Type aliases
