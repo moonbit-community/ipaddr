@@ -23,7 +23,13 @@ pub extend IpAddrError with Show::{output, to_string}
 pub extend Ipv4 with Eq::{equal, not_equal}
 
 ///|
-pub extend Ipv4 with Compare::{compare, op_ge, op_gt, op_le, op_lt}
+pub extend Ipv4 with Compare::{
+  compare,
+  ge as op_ge,
+  gt as op_gt,
+  le as op_le,
+  lt as op_lt,
+}
 
 ///|
 pub extend Ipv4 with Hash::{hash, hash_combine}
@@ -38,7 +44,13 @@ pub extend Ipv4 with Show::{output, to_string}
 pub extend Ipv4Prefix with Eq::{equal, not_equal}
 
 ///|
-pub extend Ipv4Prefix with Compare::{compare, op_ge, op_gt, op_le, op_lt}
+pub extend Ipv4Prefix with Compare::{
+  compare,
+  ge as op_ge,
+  gt as op_gt,
+  le as op_le,
+  lt as op_lt,
+}
 
 ///|
 pub extend Ipv4Prefix with Hash::{hash, hash_combine}
@@ -53,7 +65,13 @@ pub extend Ipv4Prefix with Show::{output, to_string}
 pub extend Mac with Eq::{equal, not_equal}
 
 ///|
-pub extend Mac with Compare::{compare, op_ge, op_gt, op_le, op_lt}
+pub extend Mac with Compare::{
+  compare,
+  ge as op_ge,
+  gt as op_gt,
+  le as op_le,
+  lt as op_lt,
+}
 
 ///|
 pub extend Mac with Hash::{hash, hash_combine}
