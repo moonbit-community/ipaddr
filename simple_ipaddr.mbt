@@ -5,13 +5,15 @@
 
 ///|
 /// Error types for IP address parsing and validation
+#derive(Eq, Debug, Hash)
 pub enum IpAddrError {
   InvalidFormat
   InvalidOctet(Int32)
-} derive(Eq, Debug, Hash)
+}
 
 ///|
-pub struct Ipv4(Byte, Byte, Byte, Byte) derive(Eq, Compare, Debug, Hash)
+#derive(Eq, Compare, Debug, Hash)
+pub struct Ipv4(Byte, Byte, Byte, Byte)
 
 ///|
 /// Creates a new IPv4 address from four octets.
@@ -451,10 +453,11 @@ pub fn Ipv4::is_broadcast(self : Self) -> Bool {
 ///|
 ///  IPv4 CIDR prefix
 ///
+#derive(Eq, Compare, Debug, Hash)
 pub struct Ipv4Prefix {
   addr : Ipv4
   prefix_len : Int32
-} derive(Eq, Compare, Debug, Hash)
+}
 
 ///|
 /// Creates a new IPv4 CIDR prefix from an address and prefix length.
@@ -750,12 +753,8 @@ pub fn Ipv4Prefix::host_count(self : Self) -> Int32 {
 ///|
 ///  MAC address (6 bytes)
 ///
-pub struct Mac(Byte, Byte, Byte, Byte, Byte, Byte) derive (
-  Eq,
-  Compare,
-  Debug,
-  Hash,
-)
+#derive(Eq, Compare, Debug, Hash)
+pub struct Mac(Byte, Byte, Byte, Byte, Byte, Byte)
 
 ///|
 /// Creates a new MAC address from six bytes.
